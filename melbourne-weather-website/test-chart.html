@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chart Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <style>
+        .test-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        canvas {
+            height: 400px !important;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Chart.js Test</h1>
+        <canvas id="testChart"></canvas>
+        <div id="status"></div>
+    </div>
+
+    <script>
+        console.log('Test page loaded');
+        
+        function updateStatus(message) {
+            document.getElementById('status').innerHTML += '<p>' + message + '</p>';
+        }
+        
+        updateStatus('Script starting...');
+        
+        // Check if Chart.js is loaded
+        if (typeof Chart !== 'undefined') {
+            updateStatus('Chart.js is available!');
+            console.log('Chart.js version:', Chart.version);
+            
+            const ctx = document.getElementById('testChart');
+            if (ctx) {
+                updateStatus('Canvas element found');
+                try {
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                            datasets: [{
+                                label: 'Test Data',
+                                data: [12, 19, 3, 5, 2, 3],
+                                borderColor: 'rgb(75, 192, 192)',
+                                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                                tension: 0.1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false
+                        }
+                    });
+                    updateStatus('✅ Chart created successfully!');
+                } catch (error) {
+                    updateStatus('❌ Error creating chart: ' + error.message);
+                    console.error('Chart error:', error);
+                }
+            } else {
+                updateStatus('❌ Canvas element not found');
+            }
+        } else {
+            updateStatus('❌ Chart.js is not loaded');
+            console.error('Chart.js not available');
+        }
+    </script>
+</body>
+</html>

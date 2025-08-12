@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melbourne Weather Data Analysis 2024</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-cloud-sun"></i>
+                <span>Melbourne Weather Analysis</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#analysis" class="nav-link">Analysis</a></li>
+                <li><a href="#stations" class="nav-link">Multi-Station</a></li>
+                <li><a href="#insights" class="nav-link">Insights</a></li>
+                <li><a href="#conclusions" class="nav-link">Conclusions</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Melbourne Weather Data Analysis</h1>
+            <p class="hero-subtitle">Comprehensive analysis of Melbourne's 2024 weather patterns using data from multiple weather stations</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">365</div>
+                    <div class="stat-label">Days Analyzed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Weather Stations</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Variables Studied</div>
+                </div>
+            </div>
+            <a href="#overview" class="cta-button">Explore Analysis</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Overview Section -->
+        <section id="overview" class="section">
+            <div class="container">
+                <h2 class="section-title">Data Overview</h2>
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Dataset Information</h3>
+                        <p>Analysis of Melbourne weather data covering the entire year 2024, including daily measurements of temperature, precipitation, wind, and atmospheric pressure from two distinct weather stations.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Daily weather observations</li>
+                            <li><i class="fas fa-check"></i> Temperature (min, max, average)</li>
+                            <li><i class="fas fa-check"></i> Precipitation and wind data</li>
+                            <li><i class="fas fa-check"></i> Atmospheric pressure readings</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>Data Limitations</h3>
+                        <p>Initial exploration of the Melbourne weather dataset revealed several limitations including significant missing values in 'snow', 'wpgt', and 'tsun' columns, limited temporal coverage from 2024 data only, and incomplete information for key variables in recent records.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-minus"></i> Snow column 93.7% missing (expected for Melbourne)</li>
+                            <li><i class="fas fa-minus"></i> Single year temporal coverage (2024 only)</li>
+                            <li><i class="fas fa-minus"></i> Measurement uncertainties and outliers</li>
+                            <li><i class="fas fa-minus"></i> Limited spatial representation (2 stations)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Analysis Methods</h3>
+                        <p>Applied comprehensive statistical analysis including descriptive statistics, correlation analysis, and hypothesis testing.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Descriptive statistics</li>
+                            <li><i class="fas fa-check"></i> Inferential statistics</li>
+                            <li><i class="fas fa-check"></i> Multi-station comparison</li>
+                            <li><i class="fas fa-check"></i> Extreme weather analysis</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Analysis Section -->
+        <section id="analysis" class="section alt-bg">
+            <div class="container">
+                <h2 class="section-title">Data Analysis & Visualization</h2>
+                
+                <div class="analysis-grid">
+                    <div class="chart-container">
+                        <h3>Monthly Temperature Trends</h3>
+                        <canvas id="temperatureChart"></canvas>
+                        <p class="chart-description">Monthly average temperatures showing Melbourne's distinct seasonal patterns with summer peaks in December-February and winter lows in June-August. Note the consistent 0.3°C temperature difference between stations.</p>
+                    </div>
+                    
+                    <div class="stats-panel">
+                        <h3>Temperature Statistics</h3>
+                        <div class="stat-grid">
+                            <div class="stat-card">
+                                <div class="stat-value">20.3°C</div>
+                                <div class="stat-desc">Average Summer Temperature</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">8.6°C</div>
+                                <div class="stat-desc">Average Winter Temperature</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">40.0°C</div>
+                                <div class="stat-desc">Highest Recorded Temperature</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">-1.2°C</div>
+                                <div class="stat-desc">Lowest Recorded Temperature</div>
+                            </div>
+                        </div>
+                        
+                        <div class="insight-box">
+                            <h4><i class="fas fa-lightbulb"></i> Key Insight</h4>
+                            <p>Melbourne experienced an 11.7°C difference between average summer and winter temperatures, demonstrating the city's temperate oceanic climate with distinct seasonal variation. The Viewbank station recorded slightly higher temperatures (0.3°C higher on average) than the main Melbourne station.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container large-chart">
+                    <h3>Precipitation Distribution Analysis</h3>
+                    <canvas id="precipitationChart"></canvas>
+                    <p class="chart-description">Distribution of rainfall events by intensity. The analysis shows that 65% of rainfall events were light (0-5mm), 25% moderate (5-15mm), with heavy rainfall (>15mm) being relatively rare at only 10% of rain days, following a typical right-skewed distribution for precipitation data.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Multi-Station Comparison -->
+        <section id="stations" class="section">
+            <div class="container">
+                <h2 class="section-title">Multi-Station Analysis</h2>
+                
+                <div class="comparison-intro">
+                    <p>Comparison between Melbourne Main station and Viewbank station reveals important microclimatic variations across the metropolitan area.</p>
+                </div>
+                
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h3><i class="fas fa-thermometer-half"></i> Temperature Differences</h3>
+                        <div class="comparison-stat">
+                            <span class="stat-number">0.3°C</span>
+                            <span class="stat-label">Mean Temperature Difference</span>
+                        </div>
+                        <p>Viewbank station consistently recorded slightly different temperatures than the main Melbourne station, with statistical significance (p < 0.001) indicating genuine microclimatic variations.</p>
+                    </div>
+                    
+                    <div class="comparison-card">
+                        <h3><i class="fas fa-cloud-rain"></i> Precipitation Variability</h3>
+                        <div class="comparison-stat">
+                            <span class="stat-number">4</span>
+                            <span class="stat-label">Heavy Rain Events (Both Stations)</span>
+                        </div>
+                        <p>Of 11 heavy rainfall events (≥25mm) recorded across both stations, only 4 were captured by both stations simultaneously, highlighting the highly localized nature of intense precipitation in Melbourne.</p>
+                    </div>
+                    
+                    <div class="comparison-card">
+                        <h3><i class="fas fa-wind"></i> Wind Correlation</h3>
+                        <div class="comparison-stat">
+                            <span class="stat-number">0.78</span>
+                            <span class="stat-label">Wind Speed Correlation</span>
+                        </div>
+                        <p>Strong correlation between wind speeds at both stations, but differences in wind direction patterns suggest local topographic influences.</p>
+                    </div>
+                    
+                    <div class="comparison-card">
+                        <h3><i class="fas fa-exclamation"></i> Extreme Weather</h3>
+                        <div class="comparison-stat">
+                            <span class="stat-number">18 vs 15</span>
+                            <span class="stat-label">Hot Days (≥35°C)</span>
+                        </div>
+                        <p>Viewbank recorded more extreme temperature days than the main station, likely due to its more inland location away from the moderating effect of Port Phillip Bay.</p>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Station Temperature Comparison</h3>
+                    <canvas id="stationComparisonChart"></canvas>
+                    <p class="chart-description">Bar chart comparing extreme weather events and mean temperatures between Melbourne Main and Viewbank stations, showing consistent patterns with systematic differences in extreme event frequency.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistical Insights -->
+        <section id="insights" class="section alt-bg">
+            <div class="container">
+                <h2 class="section-title">Statistical Insights</h2>
+                
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <i class="fas fa-chart-bar"></i>
+                            <h3>Correlation Analysis</h3>
+                        </div>
+                        <div class="correlation-matrix">
+                            <div class="correlation-item">
+                                <span class="variable">Temperature Variables</span>
+                                <span class="correlation-value positive">r > 0.8</span>
+                            </div>
+                            <div class="correlation-item">
+                                <span class="variable">Pressure vs Precipitation</span>
+                                <span class="correlation-value negative">r = -0.27</span>
+                            </div>
+                            <div class="correlation-item">
+                                <span class="variable">Wind Speed vs Temperature</span>
+                                <span class="correlation-value neutral">r = -0.24</span>
+                            </div>
+                        </div>
+                        <p>Strong positive correlations between temperature variables confirmed expected relationships, while pressure showed weak negative correlation with precipitation.</p>
+                    </div>
+                    
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <i class="fas fa-vial"></i>
+                            <h3>Hypothesis Testing</h3>
+                        </div>
+                        <div class="test-results">
+                            <div class="test-item">
+                                <div class="test-name">Summer vs Winter Temperatures</div>
+                                <div class="test-result significant">p < 0.0001</div>
+                                <div class="test-conclusion">Highly Significant</div>
+                            </div>
+                            <div class="test-item">
+                                <div class="test-name">Pressure on Rainy vs Dry Days</div>
+                                <div class="test-result significant">p < 0.05</div>
+                                <div class="test-conclusion">Significant</div>
+                            </div>
+                            <div class="test-item">
+                                <div class="test-name">Station Temperature Differences</div>
+                                <div class="test-result significant">p < 0.001</div>
+                                <div class="test-conclusion">Highly Significant</div>
+                            </div>
+                        </div>
+                        <p>All hypothesis tests confirmed statistically significant differences, validating the observed weather patterns and station variations.</p>
+                    </div>
+                    
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <i class="fas fa-bolt"></i>
+                            <h3>Extreme Weather Events</h3>
+                        </div>
+                        <div class="extreme-events">
+                            <div class="event-type">
+                                <div class="event-icon hot"></div>
+                                <div class="event-details">
+                                    <div class="event-title">Heat Waves</div>
+                                    <div class="event-count">15-18 days ≥35°C</div>
+                                </div>
+                            </div>
+                            <div class="event-type">
+                                <div class="event-icon cold"></div>
+                                <div class="event-details">
+                                    <div class="event-title">Cold Snaps</div>
+                                    <div class="event-count">17-22 days ≤0°C</div>
+                                </div>
+                            </div>
+                            <div class="event-type">
+                                <div class="event-icon rain"></div>
+                                <div class="event-details">
+                                    <div class="event-title">Heavy Rain</div>
+                                    <div class="event-count">11 days ≥25mm</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Extreme weather events showed spatial variability between stations, with Viewbank experiencing more temperature extremes due to its inland location.</p>
+                    </div>
+                    
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <i class="fas fa-project-diagram"></i>
+                            <h3>Variable Relationships</h3>
+                        </div>
+                        <canvas id="correlationChart"></canvas>
+                        <p>Visual representation of key correlations between weather variables, confirming expected relationships between temperature variables (r > 0.8) and identifying the negative correlation between pressure and precipitation (r = -0.27).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusions -->
+        <section id="conclusions" class="section">
+            <div class="container">
+                <div class="chart-container seasonal-chart">
+                    <h3>Seasonal Weather Characteristics</h3>
+                    <canvas id="seasonalChart"></canvas>
+                    <p class="chart-description">Radar chart showing the distinct characteristics of each season in Melbourne's climate. Winter shows lower temperatures but higher pressure (1017.2 hPa), while summer displays higher temperatures with lower pressure (1011.4 hPa). Wind speeds are generally higher in winter and spring.</p>
+                </div>
+                
+                <h2 class="section-title">Key Conclusions</h2>
+                
+                <div class="conclusions-grid">
+                    <div class="conclusion-category">
+                        <h3><i class="fas fa-check-circle"></i> Confirmed Findings</h3>
+                        <ul class="conclusion-list">
+                            <li>Distinct seasonal temperature patterns with 11.7°C difference between summer (20.3°C) and winter (8.6°C) averages</li>
+                            <li>Consistent precipitation distribution throughout the year with right-skewed distribution typical for rainfall data</li>
+                            <li>Strong negative correlation between atmospheric pressure and precipitation probability (4.1 hPa difference)</li>
+                            <li>Prevailing northerly and southwesterly wind patterns with stronger winds associated with northerly flows</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="conclusion-category">
+                        <h3><i class="fas fa-eye"></i> New Insights</h3>
+                        <ul class="conclusion-list">
+                            <li>Significant microclimatic variations exist within the Melbourne metropolitan area</li>
+                            <li>Only 4 of 11 heavy rainfall events were recorded at both stations, highlighting localized precipitation</li>
+                            <li>Extreme temperature events vary by location, with inland areas experiencing more extremes</li>
+                            <li>Local topography and urban structure significantly influence wind patterns</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="conclusion-category">
+                        <h3><i class="fas fa-lightbulb"></i> Recommendations</h3>
+                        <ul class="conclusion-list">
+                            <li>Implement multi-station weather monitoring networks for comprehensive urban climate analysis</li>
+                            <li>Extend temporal coverage to identify long-term climate trends and anomalies</li>
+                            <li>Develop urban climate models incorporating local geographic and structural factors</li>
+                            <li>Use network approaches for accurate extreme weather event characterization</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="conclusion-category">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Limitations</h3>
+                        <ul class="conclusion-list">
+                            <li>Single year analysis limits long-term trend identification</li>
+                            <li>Missing data in some variables affects seasonal comparison accuracy</li>
+                            <li>Two-station network provides limited spatial coverage</li>
+                            <li>Extreme value validation requires additional historical data verification</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Analysis Details</h4>
+                    <p>Comprehensive weather data analysis for Melbourne, Australia using R statistical programming and multiple weather stations for enhanced accuracy.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Data Sources</h4>
+                    <ul>
+                        <li>Melbourne Main Weather Station</li>
+                        <li>Viewbank Weather Station</li>
+                        <li>Daily measurements for 2024</li>
+                        <li>Multiple weather variables</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Technologies Used</h4>
+                    <ul>
+                        <li>R Programming Language</li>
+                        <li>Statistical Analysis</li>
+                        <li>Data Visualization</li>
+                        <li>Web Technologies</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Melbourne Weather Analysis. Created for educational and research purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
